@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Track Boston!</title>
+<meta name="description" content="Air, water, pollution, heat and flooding in Boston, neighborhood by neighborhood, with a source for every number.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Let's Track Boston!">
+<meta property="og:description" content="Air, water, pollution, heat and flooding in Boston, neighborhood by neighborhood, with a source for every number.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+<script>
+// Hides the name and headline until the "Site title" table answers, so old wording never shows.
+document.documentElement.classList.add("wait");
+setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">Let's Track Boston!</a>
+<nav aria-label="Main"><a href="./" aria-current="page">Tracker</a><a href="about.html">About</a><a href="sources.html">Sources</a></nav></div></header>
+<div class="hero" id="hero"><div class="wrap"><div><h1>Air, water and environmental issues in</h1><div class="pick" id="pick" role="group" aria-label="Choose a neighborhood"></div><p id="summary"></p><ol class="places" id="places"></ol></div><div id="map"></div></div></div>
+<div class="live"><div class="wrap"><div><h2>Weather alerts now</h2><p id="alerts">Checking…</p></div><div><h2>Air quality now</h2><p id="aqi">Checking…</p></div></div></div>
+<script>
+(() => {
+  const parts = document.title.split(" | ");
+  let saved = null;
+  // After a refresh, wait for the table. When moving between pages, reuse the name just loaded.
+  try { if (performance.getEntriesByType("navigation")[0]?.type !== "reload") saved = JSON.parse(sessionStorage.getItem("siteText")); } catch {}
+  if (saved?.title) {
+    document.querySelector(".brand").textContent = saved.title;
+    const h = document.querySelector(".hero:not(.page) h1");
+    if (h && saved.headline) h.textContent = saved.headline;
+    document.documentElement.classList.remove("wait");
+    document.title = parts[1] ? parts[0] + " | " + saved.title : saved.title;
+  } else document.title = parts[1] ? parts[0] : "Tracker";
+})();
+</script>
+<main id="main" class="wrap" tabindex="-1"><nav aria-label="Topics"><ul class="jump" id="jump"></ul></nav><div id="content"><section><p>Loading data…</p></section></div></main>
+<div id="say" role="status" class="skip"></div>
+<script type="module" src="tracker.js?v=5"></script>
+<footer><div class="wrap"><p>An independent environmental science passion project. Not a government website.</p><p>In an emergency, call 911. For city services, call 311.</p></div></footer>
+</body>
+</html>

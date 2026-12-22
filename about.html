@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Let's Track Boston!</title>
+<meta name="description" content="What Let's Track Boston! does, how to read it, and what it cannot tell you.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="About | Let's Track Boston!">
+<meta property="og:description" content="What Let's Track Boston! does, how to read it, and what it cannot tell you.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+<script>
+// Hides the name and headline until the "Site title" table answers, so old wording never shows.
+document.documentElement.classList.add("wait");
+setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">Let's Track Boston!</a>
+<nav aria-label="Main"><a href="./">Tracker</a><a href="about.html" aria-current="page">About</a><a href="sources.html">Sources</a></nav></div></header>
+<div class="hero page"><div class="wrap"><h1>About</h1></div></div>
+<script>
+(() => {
+  const parts = document.title.split(" | ");
+  let saved = null;
+  // After a refresh, wait for the table. When moving between pages, reuse the name just loaded.
+  try { if (performance.getEntriesByType("navigation")[0]?.type !== "reload") saved = JSON.parse(sessionStorage.getItem("siteText")); } catch {}
+  if (saved?.title) {
+    document.querySelector(".brand").textContent = saved.title;
+    const h = document.querySelector(".hero:not(.page) h1");
+    if (h && saved.headline) h.textContent = saved.headline;
+    document.documentElement.classList.remove("wait");
+    document.title = parts[1] ? parts[0] + " | " + saved.title : saved.title;
+  } else document.title = parts[1] ? parts[0] : "Tracker";
+})();
+</script>
+<main id="main" class="wrap" tabindex="-1"><div class="prose" id="about"><section><p>Loading…</p></section></div></main>
+<script type="module">
+import { all, esc } from "./site.js?v=2";
+const el = document.getElementById("about");
+try {
+  const rows = (await all("About")).filter((r) => r.show !== false);
+  el.innerHTML = rows.map((r) => `<section><h2>${esc(r.title)}</h2>${r.body || ""}</section>`).join("");
+} catch (e) { console.error(e); el.innerHTML = "<section><p class=\"err\" role=\"alert\">This page did not load. Please refresh.</p></section>"; }
+</script>
+<footer><div class="wrap"><p>An independent environmental science passion project. Not a government website.</p><p>In an emergency, call 911. For city services, call 311.</p></div></footer>
+</body>
+</html>
