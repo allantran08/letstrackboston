@@ -11,18 +11,18 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>
-// Hides the name and headline until the "Site title" table answers, so old wording never shows.
-document.documentElement.classList.add("wait");
-setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
+// Hides the name and this page's text until the Wix tables answer, so old wording never shows.
+document.documentElement.classList.add("wait", "waittext");
+setTimeout(() => document.documentElement.classList.remove("wait", "waittext"), 12000);
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="./">Let's Track Boston!</a>
 <nav aria-label="Main"><a href="./">Tracker</a><a href="clean-ups.html" aria-current="page">Clean-ups</a><a href="about.html">About</a><a href="sources.html">Sources</a></nav></div></header>
-<div class="hero page"><div class="wrap"><h1>Chinatown Beautification Project</h1><p>A student-led group bringing residents and volunteers together to care for Boston's Chinatown. Allan Tran, who created this website, is its co-president.</p></div></div>
+<div class="hero page"><div class="wrap"><h1 data-t="title">Chinatown Beautification Project</h1><p data-t="intro">A student-led group bringing residents and volunteers together to care for Boston's Chinatown. Allan Tran, who created this website, is its co-president.</p></div></div>
 <script>
 (() => {
   const parts = document.title.split(" | ");
@@ -39,22 +39,37 @@ setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
 })();
 </script>
 <main id="main" class="wrap cbp" tabindex="-1">
-<figure class="wide"><img src="photos/chinatown-gate-1800.jpg" srcset="photos/chinatown-gate-900.jpg 900w, photos/chinatown-gate-1800.jpg 1800w" sizes="(max-width:1180px) 94vw, 1084px" width="1800" height="1061" alt="About two dozen volunteers under the Chinatown Gate, some holding full white trash bags."><figcaption>Volunteers at the Chinatown Gate, October 2024.</figcaption></figure>
-<section class="split"><div><h2>Cleaning up, block by block</h2>
-<p>We started the Chinatown Beautification Project in October 2024 because of what we saw on the neighborhood's streets: litter that kept building up, and air quality that worried us.</p>
-<p>At our biweekly clean-ups, staff and volunteers walk through Chinatown together and pick up trash. The work is simple, and it gives neighbors and students a reason to meet and look after the same streets.</p>
-<p>This website comes from the same concern. The clean-ups deal with what is on the ground, and the tracker shows what is harder to see.</p>
+<figure class="wide"><img src="photos/chinatown-gate-1800.jpg" srcset="photos/chinatown-gate-900.jpg 900w, photos/chinatown-gate-1800.jpg 1800w" sizes="(max-width:1180px) 94vw, 1084px" width="1800" height="1061" alt="About two dozen volunteers under the Chinatown Gate, some holding full white trash bags."><figcaption data-t="caption1">Volunteers at the Chinatown Gate, October 2024.</figcaption></figure>
+<section class="split"><div><h2 data-t="workHeading">Cleaning up, block by block</h2>
+<div data-t="workText"><p>We started the Chinatown Beautification Project in October 2024 because of what we saw on the neighborhood's streets: litter that kept building up, and air quality that worried us.</p>
+<p>At our seasonal monthly clean-ups, staff and volunteers walk through Chinatown together and pick up trash. The work is simple, and it gives neighbors and students a reason to meet and look after the same streets.</p>
+<p>This website comes from the same concern. The clean-ups deal with what is on the ground, and the tracker shows what is harder to see.</p></div>
 <p><a href="./?neighborhood=chinatown">See Chinatown's environmental data</a></p></div>
-<figure><img src="photos/clean-up-616.jpg" width="616" height="429" loading="lazy" alt="Seven volunteers in gloves giving thumbs up and peace signs around a full trash bag."><figcaption>Volunteers with a bag of collected trash.</figcaption></figure></section>
-<section><h2>Our mission</h2>
-<blockquote><p>We are dedicated to Leading, Organizing, and Restoring Around the Xin (<span lang="zh">心</span>) to foster a greener, more vibrant Chinatown. Our mission is to bring residents and volunteers together through meaningful initiatives, transforming our neighborhood into a thriving and welcoming space. By encouraging community involvement and care for our environment, we aim to nurture a strong sense of connection and ecological health. Together, we’re building a brighter future for Chinatown, one step at a time.</p></blockquote>
-<p class="note"><span lang="zh">心</span> (xin) means “heart” in Chinese.</p></section>
-<section><figure class="wide"><img src="photos/chin-park-1400.jpg" srcset="photos/chin-park-800.jpg 800w, photos/chin-park-1400.jpg 1400w" sizes="(max-width:1180px) 94vw, 1084px" width="1400" height="643" loading="lazy" alt="A large group of volunteers standing together in a park on a sunny day."><figcaption>Volunteers at Chin Park, April 2026.</figcaption></figure></section>
-<section class="contact"><h2>Get in touch</h2>
-<p>To volunteer, sponsor us or ask a question, send an email.</p>
-<p><a class="mail" href="mailto:chinatownbeautificationproject@gmail.com">chinatownbeautificationproject<wbr>@gmail.com</a></p></section>
+<figure><img src="photos/clean-up-616.jpg" width="616" height="429" loading="lazy" alt="Seven volunteers in gloves giving thumbs up and peace signs around a full trash bag."><figcaption data-t="caption2">Volunteers with a bag of collected trash.</figcaption></figure></section>
+<section><h2 data-t="missionHeading">Our mission</h2>
+<blockquote data-hide><p data-t="missionText">We are dedicated to Leading, Organizing, and Restoring Around the Xin (<span lang="zh">心</span>) to foster a greener, more vibrant Chinatown. Our mission is to bring residents and volunteers together through meaningful initiatives, transforming our neighborhood into a thriving and welcoming space. By encouraging community involvement and care for our environment, we aim to nurture a strong sense of connection and ecological health. Together, we’re building a brighter future for Chinatown, one step at a time.</p></blockquote>
+<p class="note" data-t="missionNote"><span lang="zh">心</span> (xin) means “heart” in Chinese.</p></section>
+<section><figure class="wide"><img src="photos/chin-park-1400.jpg" srcset="photos/chin-park-800.jpg 800w, photos/chin-park-1400.jpg 1400w" sizes="(max-width:1180px) 94vw, 1084px" width="1400" height="643" loading="lazy" alt="A large group of volunteers standing together in a park on a sunny day."><figcaption data-t="caption3">Volunteers at Chin Park, April 2026.</figcaption></figure></section>
+<section class="contact"><h2 data-t="contactHeading">Get in touch</h2>
+<p data-t="contactText">To volunteer, sponsor us or ask a question, send an email.</p>
+<p><a class="mail" data-t="email" href="mailto:chinatownbeautificationproject@gmail.com">chinatownbeautificationproject<wbr>@gmail.com</a></p></section>
 </main>
-<script type="module" src="site.js?v=2"></script>
+<script type="module">
+import { all } from "./site.js?v=2";
+// The wording comes from the "Clean-ups page" table. The text in this file only shows if the table does not answer.
+try {
+  const [row] = await all("CleanUps", { sort: [] });
+  if (row) for (const el of document.querySelectorAll("[data-t]")) {
+    const value = String(row[el.dataset.t] ?? "").trim();
+    if (el.dataset.t === "workText") el.innerHTML = value;
+    else el.textContent = value;
+    if (el.dataset.t === "email") el.href = "mailto:" + value;
+    // An emptied cell removes its line from the page.
+    (el.closest("[data-hide]") || el).hidden = !value;
+  }
+} catch (e) { console.error(e); }
+document.documentElement.classList.remove("waittext");
+</script>
 <footer><div class="wrap"><p>An independent environmental science passion project. Not a government website.</p><p>In an emergency, call 911. For city services, call 311.</p></div></footer>
 </body>
 </html>

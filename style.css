@@ -18,6 +18,7 @@ a:hover{text-decoration-thickness:2px}
 .top nav a:hover,.top nav a[aria-current]{border-color:var(--pale)}
 .hero{background:var(--deep);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(28px,4vw,44px)}
 .hero h1{font-family:var(--sans);font-size:21px;font-weight:400;line-height:1.4;margin:0 0 10px;color:var(--pale)}
+.waittext [data-t]{visibility:hidden}
 .wait .brand,.wait .hero:not(.page) h1{visibility:hidden}
 .hero p{margin:18px 0 0;max-width:60ch}
 .pick{display:flex;flex-wrap:wrap;gap:0 clamp(24px,5vw,64px);margin:0;padding:0;border:0}
@@ -150,7 +151,7 @@ figcaption{font-size:16px;color:var(--soft);margin-top:8px}
 .split p{margin:0 0 16px}
 blockquote{margin:0;background:var(--mist);padding:clamp(22px,4vw,44px)}
 blockquote p{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.3vw,25px);line-height:1.5}
-.mail{font-size:clamp(20px,2.6vw,26px);font-weight:700}
+.mail{overflow-wrap:anywhere;font-size:clamp(20px,2.6vw,26px);font-weight:700}
 @media(max-width:760px){.map span,.close .tag{font-size:15px}.live .wrap{grid-template-columns:minmax(0,1fr)}.top nav{gap:20px}}
 @media(max-width:360px){.top nav{gap:14px}.top nav a{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
