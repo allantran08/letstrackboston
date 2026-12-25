@@ -7,7 +7,7 @@ It is a plain website with no build step. GitHub Pages serves the files as they 
 ## Where things live
 
 - **Numbers, sources and page text:** Wix CMS tables, read live by the pages. Edit them in the Wix dashboard; no change is needed here. The Wix site must stay in the account, or the pages have no data.
-- **Pages:** `index.html`, `about.html`, `sources.html`
+- **Pages:** `index.html`, `clean-ups.html` (Chinatown Beautification Project; its text is in the file, photos in `photos/`), `about.html`, `sources.html`
 - **Look:** `style.css`
 - **Behavior:** `tracker.js` and `site.js`
 - **Neighborhood maps:** `maps/`
@@ -15,7 +15,7 @@ It is a plain website with no build step. GitHub Pages serves the files as they 
 
 After changing `style.css`, `tracker.js` or `site.js`, raise the `?v=` number wherever the file is linked so browsers load the new copy.
 
-The pages ask search engines not to list them. To change that, remove the `robots` line from all three HTML files.
+The pages ask search engines not to list them. To change that, remove the `robots` line from all four HTML files.
 
 ## Credits
 
