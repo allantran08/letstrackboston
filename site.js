@@ -15,12 +15,12 @@ export const day = (s) => {
   return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 };
 
-// The site name and headline come from the "Site title" table. The text in the HTML is only the fallback.
+// The site name, headline and home page intro come from the "Site title" table. The text in the HTML is only the fallback.
 const root = document.documentElement;
 const brand = document.querySelector(".brand");
-const headline = document.querySelector(".hero:not(.page) h1");
+const spots = document.querySelectorAll("[data-site]");
 let page = brand.closest(".top").querySelector("[aria-current]").textContent;
-if (headline) page = "";
+if (spots.length) page = "";
 function showTitle() {
   const name = root.classList.contains("wait") ? "" : brand.textContent;
   document.title = [page, name].filter(Boolean).join(" | ") || "Tracker";
@@ -28,8 +28,9 @@ function showTitle() {
 export function setPage(name) { page = name; showTitle(); }
 queryItems("SiteText", { limit: 1 }).then(({ items: [t] }) => {
   if (!t) return;
-  const name = (t.title || "").trim(), head = (t.headline || "").trim();
-  if (name) brand.textContent = name;
-  if (head && headline) headline.textContent = head;
-  try { sessionStorage.setItem("siteText", JSON.stringify({ title: name, headline: head })); localStorage.removeItem("siteText"); } catch {}
+  const text = {};
+  for (const k of ["title", "headline", "introHeading", "introText"]) text[k] = String(t[k] || "").trim();
+  if (text.title) brand.textContent = text.title;
+  for (const el of spots) if (text[el.dataset.site]) el.textContent = text[el.dataset.site];
+  try { sessionStorage.setItem("siteText", JSON.stringify(text)); localStorage.removeItem("siteText"); } catch {}
 }).catch(console.error).finally(() => { root.classList.remove("wait"); showTitle(); });

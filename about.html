@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script>
 // Hides the name and headline until the "Site title" table answers, so old wording never shows.
 document.documentElement.classList.add("wait");
@@ -31,8 +31,6 @@ setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
   try { if (performance.getEntriesByType("navigation")[0]?.type !== "reload") saved = JSON.parse(sessionStorage.getItem("siteText")); } catch {}
   if (saved?.title) {
     document.querySelector(".brand").textContent = saved.title;
-    const h = document.querySelector(".hero:not(.page) h1");
-    if (h && saved.headline) h.textContent = saved.headline;
     document.documentElement.classList.remove("wait");
     document.title = parts[1] ? parts[0] + " | " + saved.title : saved.title;
   } else document.title = parts[1] ? parts[0] : "Tracker";
@@ -40,7 +38,7 @@ setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
 </script>
 <main id="main" class="wrap" tabindex="-1"><div class="prose" id="about"><section><p>Loading…</p></section></div></main>
 <script type="module">
-import { all, esc } from "./site.js?v=2";
+import { all, esc } from "./site.js?v=3";
 const el = document.getElementById("about");
 try {
   const rows = (await all("About")).filter((r) => r.show !== false);

@@ -11,19 +11,26 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script>
-// Hides the name and headline until the "Site title" table answers, so old wording never shows.
+// Hides the name, headline and intro until the "Site title" table answers, so old wording never shows.
 document.documentElement.classList.add("wait");
 setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="./">Let's Track Boston!</a>
 <nav aria-label="Main"><a href="./" aria-current="page">Tracker</a><a href="clean-ups.html">Clean-ups</a><a href="about.html">About</a><a href="sources.html">Sources</a></nav></div></header>
-<div class="hero" id="hero"><div class="wrap"><div><h1>Air, water and environmental issues in</h1><div class="pick" id="pick" role="group" aria-label="Choose a neighborhood"></div><p id="summary"></p><ol class="places" id="places"></ol></div><div id="map"></div></div></div>
-<div class="live"><div class="wrap"><div><h2>Weather alerts now</h2><p id="alerts">Checking…</p></div><div><h2>Air quality now</h2><p id="aqi">Checking…</p></div></div></div>
+<div class="intro"><div class="photo"><img src="photos/boston-skyline-2000.jpg" srcset="photos/boston-skyline-1000.jpg 1000w, photos/boston-skyline-2000.jpg 2000w" sizes="(max-width:600px) 170vw, 100vw" width="2000" height="1500" fetchpriority="high" alt="The Boston skyline above the Charles River on a cloudy evening."><div><h1 data-site="introHeading">What is Let's Track Boston?</h1><p data-site="introText">Let's Track Boston is an environmental tracking website dedicated to making local environmental information accessible to everyone. By promoting environmental awareness, we seek to empower residents to take an active role in creating a healthier, more sustainable city.</p></div></div></div>
+<main id="main" class="wrap tracker" tabindex="-1">
+<div class="choose"><h2 id="zoom" data-site="headline">Zoom in on a neighborhood</h2><div class="pick" id="pick" role="group" aria-labelledby="zoom"></div>
+<p id="summary"></p>
+<dl class="now"><dt>Weather alerts</dt><dd id="alerts">Checking…</dd><dt>Air quality</dt><dd id="aqi">Checking…</dd></dl></div>
+<div class="files"><div class="stack" id="stack"><div id="tabs" role="tablist" aria-label="Topics"></div><div id="sheets" aria-hidden="true"></div>
+<div class="folder" id="content"><p>Loading data…</p></div></div></div>
+<div class="where" id="where" hidden><div id="map"></div><details id="key"><summary>What the numbers on the map mean</summary><ol class="places" id="places"></ol></details></div>
+</main>
 <script>
 (() => {
   const parts = document.title.split(" | ");
@@ -32,16 +39,14 @@ setTimeout(() => document.documentElement.classList.remove("wait"), 12000);
   try { if (performance.getEntriesByType("navigation")[0]?.type !== "reload") saved = JSON.parse(sessionStorage.getItem("siteText")); } catch {}
   if (saved?.title) {
     document.querySelector(".brand").textContent = saved.title;
-    const h = document.querySelector(".hero:not(.page) h1");
-    if (h && saved.headline) h.textContent = saved.headline;
+    for (const el of document.querySelectorAll("[data-site]")) if (saved[el.dataset.site]) el.textContent = saved[el.dataset.site];
     document.documentElement.classList.remove("wait");
     document.title = parts[1] ? parts[0] + " | " + saved.title : saved.title;
   } else document.title = parts[1] ? parts[0] : "Tracker";
 })();
 </script>
-<main id="main" class="wrap" tabindex="-1"><nav aria-label="Topics"><ul class="jump" id="jump"></ul></nav><div id="content"><section><p>Loading data…</p></section></div></main>
 <div id="say" role="status" class="skip"></div>
-<script type="module" src="tracker.js?v=5"></script>
-<footer><div class="wrap"><p>An independent environmental science passion project. Not a government website.</p><p>In an emergency, call 911. For city services, call 311.</p></div></footer>
+<script type="module" src="tracker.js?v=6"></script>
+<footer><div class="wrap"><p>An independent environmental science passion project. Not a government website.</p><p>In an emergency, call 911. For city services, call 311.</p><p>Skyline photo from <a href="https://www.pexels.com/photo/birds-eye-view-of-city-with-river-21631751/">Pexels</a>.</p></div></footer>
 </body>
 </html>

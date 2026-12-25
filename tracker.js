@@ -1,10 +1,10 @@
-import { all, day, esc, safeUrl, setPage } from "./site.js?v=2";
+import { all, day, esc, safeUrl, setPage } from "./site.js?v=3";
 const $ = (id) => document.getElementById(id);
 const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 const slug = (s) => String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const here = (row, n) => same(row.neighborhood, n.title) || same(row.neighborhood, "All Boston");
 const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-let hoods = [], readings = [], issues = [], pins = [], topicLines = [], turn = 0, drawing = 0;
+let hoods = [], readings = [], issues = [], pins = [], topicLines = [], turn = 0, drawing = 0, open = "", folders = [];
 
 const icons = {
   above: '<path d="M9 1 17 16H1Z"/>',
@@ -135,7 +135,9 @@ function hero(m, n) {
     m.labels.map((l) => { const [a, b] = spot(m, l); return `<span class="name${l.light ? " light" : ""}${l.center ? " center" : ""}" style="left:${a / m.w * 100}%;top:${b / m.h * 100}%">${lines(l.text)}</span>`; }).join("") +
     mine.filter((p) => placed(m, p)).map((p) => { const [a, b] = spot(m, p); return `<b class="pin" style="left:${a / m.w * 100}%;top:${b / m.h * 100}%">${titles.indexOf(p.title.trim()) + 1}</b>`; }).join("")) +
     `<p class="credit">${mine.length ? "Pins are approximate. " : ""}Map data: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/">Overture Maps Foundation</a>.</p>`;
-  $("hero").classList.toggle("nomap", !m);
+  $("where").hidden = !m;
+  $("key").hidden = !titles.length;
+  $("main").classList.toggle("nomap", !m);
 }
 
 // ---------- Drawings an issue can use when it has no map. Named in the Issues table, "Picture" column. ----------
@@ -160,7 +162,7 @@ function section(t, n, rows, m) {
     cards.push(mates.length ? readingGroup(r.group || r.title, mates) : reading(r));
   }
   const map = closeUp(m, pins.filter((p) => same(p.neighborhood, n.title) && same(p.showWith, t)), t);
-  return `<section id="${slug(t)}"><h2>${esc(t)}</h2>${line?.line ? `<p class="lead">${esc(line.line)}</p>` : ""}<div class="cards">${map ? `<div class="card">${map}</div>` : ""}${cards.join("")}</div></section>`;
+  return `<h2>${esc(t)}</h2>${line?.line ? `<p class="lead">${esc(line.line)}</p>` : ""}<div class="cards">${map ? `<div class="card">${map}</div>` : ""}${cards.join("")}</div>`;
 }
 // The newest edit to any row this page uses. Wix records the time of each edit.
 function lastUpdated(rows) {
@@ -173,14 +175,50 @@ function lastUpdated(rows) {
 function watchNote(rows) {
   if (!rows.some((r) => same(r.status, "Watch"))) return "";
   const line = topicLines.find((x) => same(x.title, "Watch label"))?.line || "means it is worth keeping an eye on. It is this project's own label, not an official warning.";
-  return `<p id="labels" class="labels"><span class="status watch"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${icons.watch}</svg>Watch</span> ${esc(line)}</p>`;
+  return `<p id="labels" class="labels" hidden><span class="status watch"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${icons.watch}</svg>Watch</span> ${esc(line)}</p>`;
 }
+// ---------- Folders. One topic is open at a time, and the others are stacked behind it. ----------
+const fromAddress = () => folders.find((f) => "#" + f.id === location.hash)?.id;
+function openFolder(id) {
+  const total = folders.length, at = Math.max(0, folders.findIndex((f) => f.id === id));
+  $("stack").classList.toggle("empty", !total);
+  if (!total) return;
+  open = folders[at].id;
+  // On a phone, four or more tabs are split into two rows, with the open folder's row in front.
+  const first = total > 3 ? Math.ceil(total / 2) : total, rowOf = (i) => (i < first ? 0 : 1);
+  $("stack").classList.toggle("tworows", total > 3);
+  $("stack").style.setProperty("--n", total);
+  [...$("tabs").children].forEach((tab, i) => {
+    const depth = i === at ? 0 : i < at ? i + 1 : i, row = rowOf(i);
+    tab.className = `tab d${Math.min(depth, 4)} ${row === rowOf(at) ? "front" : "back"}`;
+    tab.style.cssText = `--k:${i};--d:${depth};--col:${row ? i - first : i};--cols:${row ? total - first : first}`;
+    tab.setAttribute("aria-selected", i === at);
+    tab.tabIndex = i === at ? 0 : -1;
+  });
+  for (const f of folders) $("folder-" + f.id).hidden = f.id !== open;
+  if ($("labels")) $("labels").hidden = !folders[at].watch;
+}
+function choose(id) {
+  openFolder(id);
+  const u = new URL(location.href);
+  u.hash = open;
+  history.replaceState(null, "", u);
+}
+$("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.id.slice(4)); });
+$("tabs").addEventListener("keydown", (e) => {
+  const at = folders.findIndex((f) => f.id === open), last = folders.length - 1;
+  const to = { ArrowRight: at === last ? 0 : at + 1, ArrowLeft: at ? at - 1 : last, Home: 0, End: last }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  choose(folders[to].id);
+  $("tab-" + open).focus();
+});
 const count = (n, one, many) => (n ? `${n} ${n === 1 ? one : many}` : "");
 function picker(n) {
   const el = $("pick");
   if (hoods.length > 5) {
     if (!el.querySelector("select")) {
-      el.innerHTML = `<label for="hood">Choose a neighborhood</label><select id="hood">${hoods.map((h) => `<option value="${slug(h.title)}">${esc(h.title)}</option>`).join("")}</select>`;
+      el.innerHTML = `<select aria-labelledby="zoom">${hoods.map((h) => `<option value="${slug(h.title)}">${esc(h.title)}</option>`).join("")}</select>`;
       el.querySelector("select").addEventListener("change", (e) => go(e.target.value));
     }
     el.querySelector("select").value = slug(n.title);
@@ -195,7 +233,6 @@ function picker(n) {
 function go(name) {
   const u = new URL(location.href);
   u.searchParams.set("neighborhood", name);
-  u.hash = "";
   history.pushState(null, "", u);
   draw(true);
 }
@@ -214,12 +251,15 @@ async function draw(announce) {
   const current = issues.filter((i) => here(i, n) && !(i.endDate && i.endDate < today));
   current.sort((a, b) => same(b.kind, "Sudden") - same(a.kind, "Sudden"));
   const sudden = current.filter((i) => same(i.kind, "Sudden")), slow = current.filter((i) => !sudden.includes(i));
-  $("jump").innerHTML = (current.length ? [["issues", "Issues"]] : []).concat(topics.map((t) => [slug(t), t])).map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("");
+  folders = (current.length ? [{ id: "issues", name: "Issues", html: `<h2>What is happening</h2><p class="lead">${[count(sudden.length, "sudden issue", "sudden issues"), count(slow.length, "long-term problem", "long-term problems")].filter(Boolean).join(" and ")}.</p>${sudden.map((i) => issue(i, m)).join("")}<div class="issues">${slow.map((i) => issue(i, m)).join("")}</div>` }] : []).concat(topics.map((t) => {
+    const rows = mine.filter((r) => (r.category || "Other").trim() === t);
+    return { id: slug(t), name: t, html: section(t, n, rows, m), watch: rows.some((r) => same(r.status, "Watch")) };
+  }));
   const used = [n, ...mine, ...current, ...pins.filter((p) => same(p.neighborhood, n.title)), ...topicLines.filter((t) => here(t, n))];
-  $("content").innerHTML = lastUpdated(used) + (
-    (current.length ? `<section id="issues"><h2>What is happening</h2><p class="lead">${[count(sudden.length, "sudden issue", "sudden issues"), count(slow.length, "long-term problem", "long-term problems")].filter(Boolean).join(" and ")}.</p>${sudden.map((i) => issue(i, m)).join("")}<div class="issues">${slow.map((i) => issue(i, m)).join("")}</div></section>` : "") + watchNote(mine) +
-    topics.map((t) => section(t, n, mine.filter((r) => (r.category || "Other").trim() === t), m)).join("") ||
-    `<section><h2>No data yet for ${esc(n.title)}</h2><p>Check back soon.</p></section>`);
+  $("tabs").innerHTML = folders.map((f) => `<button type="button" role="tab" id="tab-${f.id}" aria-controls="folder-${f.id}">${esc(f.name)}</button>`).join("");
+  $("sheets").innerHTML = folders.slice(1).map((_, i) => `<i class="sheet d${Math.min(i + 1, 4)}" style="--d:${i + 1}"></i>`).join("");
+  $("content").innerHTML = (folders.map((f) => `<section role="tabpanel" id="folder-${f.id}" aria-labelledby="tab-${f.id}" hidden>${f.html}</section>`).join("") || `<section><h2>No data yet for ${esc(n.title)}</h2><p>Check back soon.</p></section>`) + watchNote(mine) + lastUpdated(used);
+  openFolder(fromAddress() || open);
   if (announce) $("say").textContent = `Now showing ${n.title}`;
   live(n);
 }
@@ -254,15 +294,16 @@ function live(n) {
     put(q, `<strong>${Math.round(v)}, ${level(v)}</strong><br><small>U.S. Air Quality Index at ${when}. Model estimate from <a href="https://open-meteo.com/">Open-Meteo</a> and CAMS, not a street monitor.</small>`);
   }).catch(() => put(q, 'The live estimate did not load. Check <a href="https://www.airnow.gov/">AirNow</a>.'));
 }
-window.addEventListener("popstate", () => { if (hoods.length) draw(false); });
+window.addEventListener("popstate", () => { if (hoods.length && location.hash !== "#labels") draw(false); });
 try {
   const extra = (table) => all(table).catch((e) => (console.error(e), []));
   [hoods, readings, issues, pins, topicLines] = await Promise.all([all("Neighborhoods"), all("Readings", { include: ["source"] }), all("Issues", { include: ["source"] }), extra("MapPins"), extra("Topics")]);
   hoods = hoods.filter((h) => h.show !== false && h.title);
   if (!hoods.length) throw new Error("no neighborhoods");
   await draw(false);
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (fromAddress()) $("stack").scrollIntoView();
 } catch (e) {
   console.error(e);
-  $("content").innerHTML = '<section><p class="err" role="alert">The data did not load. Please refresh the page.</p></section>';
+  $("stack").classList.add("empty");
+  $("content").innerHTML = '<p class="err" role="alert">The data did not load. Please refresh the page.</p>';
 }
